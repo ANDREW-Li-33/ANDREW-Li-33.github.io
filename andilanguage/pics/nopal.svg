@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <ellipse cx="64" cy="118" rx="34" ry="5" fill="#A0703F" opacity="0.35"/>
+  <ellipse cx="64" cy="84" rx="25" ry="32" fill="#3F8F3B"/>
+  <ellipse cx="38" cy="48" rx="17" ry="23" fill="#4FA34A" transform="rotate(-28 38 48)"/>
+  <ellipse cx="90" cy="44" rx="17" ry="23" fill="#4FA34A" transform="rotate(26 90 44)"/>
+  <ellipse cx="64" cy="84" rx="18" ry="25" fill="#55AE4F"/>
+  <ellipse cx="64" cy="84" rx="25" ry="32" fill="none" stroke="#2F7A2C" stroke-width="2"/>
+  <g fill="#E6F4C8">
+    <circle cx="56" cy="70" r="1.8"/><circle cx="72" cy="72" r="1.8"/><circle cx="62" cy="86" r="1.8"/><circle cx="76" cy="92" r="1.8"/><circle cx="52" cy="98" r="1.8"/><circle cx="66" cy="104" r="1.8"/>
+    <circle cx="34" cy="42" r="1.6"/><circle cx="44" cy="52" r="1.6"/><circle cx="32" cy="58" r="1.6"/>
+    <circle cx="94" cy="38" r="1.6"/><circle cx="84" cy="48" r="1.6"/><circle cx="96" cy="54" r="1.6"/>
+  </g>
+  <ellipse cx="27" cy="26" rx="6" ry="8" fill="#D6336C" transform="rotate(-28 27 26)"/>
+  <ellipse cx="42" cy="26" rx="5.5" ry="7.5" fill="#E04A80" transform="rotate(-10 42 26)"/>
+  <ellipse cx="100" cy="22" rx="6" ry="8" fill="#D6336C" transform="rotate(26 100 22)"/>
+</svg>

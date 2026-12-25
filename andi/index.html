@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e1e2e">
+<title>Andi</title>
+<script>/* the Catppuccin flavor picked in Dayu, before the first paint (Mocha is the default) */try{var t=localStorage.getItem('dayu-theme');t=t==='light'?'latte':t;if(/^(latte|frappe|macchiato)$/.test(t))document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+/* The same four flavors as Dayu (parts/01-style.html), cut down to what this page draws. */
+:root{color-scheme:dark;--page:#1e1e2e;--ink:#cdd6f4;--ink2:#a6adc8;--line:#45475a;--dayu:#cba6f7;--language:#89b4fa;--finance:#a6e3a1;--flix:#f38ba8;--tunes:#94e2d5;--eats:#f9e2af;--gains:#f5c2e7;--job:#fab387}
+:root[data-theme="macchiato"]{--page:#24273a;--ink:#cad3f5;--ink2:#a5adcb;--line:#494d64;--dayu:#c6a0f6;--language:#8aadf4;--finance:#a6da95;--flix:#ed8796;--tunes:#8bd5ca;--eats:#eed49f;--gains:#f5bde6;--job:#f5a97f}
+:root[data-theme="frappe"]{--page:#303446;--ink:#c6d0f5;--ink2:#a5adce;--line:#51576d;--dayu:#ca9ee6;--language:#8caaee;--finance:#a6d189;--flix:#e78284;--tunes:#81c8be;--eats:#e5c890;--gains:#f4b8e4;--job:#ef9f76}
+:root[data-theme="latte"]{color-scheme:light;--page:#eff1f5;--ink:#4c4f69;--ink2:#5c5f77;--line:#bcc0cc;--dayu:#813cdf;--language:#1a5bdc;--finance:#3d6f41;--flix:#c20f36;--tunes:#0f6b70;--eats:#805300;--gains:#a3247f;--job:#a34a08}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;align-content:center;padding:48px max(24px,env(safe-area-inset-right)) 48px max(24px,env(safe-area-inset-left));
+  background:var(--page);color:var(--ink);line-height:1.4;-webkit-font-smoothing:antialiased;
+  font-family:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif}
+.wrap{width:100%;max-width:760px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:0 clamp(28px,7vw,72px);align-items:center}
+.seal{width:clamp(56px,11vw,94px);height:auto;display:block}
+ul{list-style:none;padding:0}
+li+li{border-top:1px solid var(--line)}
+a{display:block;padding:16px 0;color:inherit;text-decoration:none}
+.name{display:block;font-size:clamp(25px,5vw,34px);font-weight:600;letter-spacing:-.03em;line-height:1.1;transition:color .15s}
+.what,.now{display:block;color:var(--ink2);font-size:15.5px;margin-top:4px}
+.now{margin-top:2px;overflow-wrap:anywhere}
+.now:empty{display:none}
+a:hover .name,a:focus-visible .name{color:var(--c)}
+a:focus-visible{outline:2px solid var(--c);outline-offset:4px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:520px){ .wrap{grid-template-columns:1fr;gap:20px} .seal{width:46px} }
+@media (prefers-reduced-motion:reduce){ .name{transition:none} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1 class="sr">Andi</h1>
+  <img class="seal" src="seal.webp" width="94" height="168" alt="">
+  <nav aria-label="Andi sites">
+    <ul>
+      <li><a href="../dayu/" style="--c:var(--dayu)"><span class="name">Dayu</span><span class="what">Tasks, sleep, routines and goals</span><span class="now" id="nowDayu"></span></a></li>
+      <li><a href="../andilanguage/" style="--c:var(--language)"><span class="name">AndiLanguage</span><span class="what">Spanish, Chinese and ASL</span><span class="now" id="nowLanguage"></span></a></li>
+      <li><a href="../andifinance/" style="--c:var(--finance)"><span class="name">AndiFinance</span><span class="what">Net worth, spending, investments and savings goals</span><span class="now" id="nowFinance"></span></a></li>
+      <li><a href="../andiflix/" style="--c:var(--flix)"><span class="name">AndiFlix</span><span class="what">Films, ratings and a watchlist</span><span class="now" id="nowFlix"></span></a></li>
+      <li><a href="../anditunes/" style="--c:var(--tunes)"><span class="name">AndiTunes</span><span class="what">Songs and playlists</span><span class="now" id="nowTunes"></span></a></li>
+      <li><a href="../andieats/" style="--c:var(--eats)"><span class="name">AndiEats</span><span class="what">Places to eat, ranked</span><span class="now" id="nowEats"></span></a></li>
+      <li><a href="../andigains/" style="--c:var(--gains)"><span class="name">AndiGains</span><span class="what">Workouts and progress</span><span class="now" id="nowGains"></span></a></li>
+      <li><a href="../andijob/" style="--c:var(--job)"><span class="name">AndiJob</span><span class="what">Job applications (not built yet)</span></a></li>
+    </ul>
+  </nav>
+</main>
+<script>
+// One line under each site about where you left off. The sites share this address, so what they
+// keep in this browser can be read here. It is only ever read, never written, and no amount of
+// money is shown. The names of the sites are also in SITES in parts/02-core.js.
+(() => {
+  const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const count = (n, one) => n + ' ' + one + (n === 1 ? '' : 's');
+  const say = (id, text) => { document.getElementById(id).textContent = text || ''; };
+  const list = x => Array.isArray(x) ? x : [];
+  function draw() {
+    const b = read('dayu-state-v1'), l = read('andilanguage:v1');
+    if (b && !(b.meta && b.meta.seeded)) {
+      const n = list(b.notes).find(x => x && x.id === b.workingOn);
+      say('nowDayu', n && n.title ? 'Laser focusing on: ' + String(n.title).split('\n')[0].slice(0, 80)
+        : list(b.working).length ? count(b.working.length, 'task') + ' in progress' : '');
+      const f = b.budget || {}, parts = [];
+      if (list(f.savings).length) parts.push(count(f.savings.length, 'savings goal'));
+      if (list(f.subs).length) parts.push(count(f.subs.length, 'subscription'));
+      say('nowFinance', parts.join(', '));
+      const x = b.flix || {}, t = b.tunes || {}, films = list(x.films), logs = list(x.diary).filter(e => e && e.date).sort((p, q) => p.date < q.date ? 1 : p.date > q.date ? -1 : q.createdAt - p.createdAt);
+      const last = logs.length && films.find(f => f && f.id === logs[0].film);
+      say('nowFlix', last ? 'Last watched: ' + String(last.title).slice(0, 80) : films.length ? count(films.length, 'film') : '');
+      say('nowTunes', [list(t.songs).length && count(t.songs.length, 'song'), list(t.playlists).length && count(t.playlists.length, 'playlist')].filter(Boolean).join(', '));
+      const e = b.eats || {}, g = b.gains || {}, byDate = (p, q) => p.date < q.date ? 1 : p.date > q.date ? -1 : q.createdAt - p.createdAt;
+      const visit = list(e.visits).filter(v => v && v.date).sort(byDate)[0], place = visit && list(e.places).find(p => p && p.id === visit.place), workout = list(g.workouts).filter(w => w && w.date).sort(byDate)[0];
+      say('nowEats', place ? 'Last visit: ' + String(place.name).slice(0, 80) : list(e.places).length ? count(e.places.length, 'place') : '');
+      say('nowGains', g.live ? 'Workout in progress' : workout ? 'Last workout: ' + (String(workout.name || 'Workout').slice(0, 60)) + ', ' + new Date(workout.date + 'T12:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '');
+    }
+    const words = lang => Object.keys((l && l[lang] && l[lang].words) || {}).length, got = [];
+    if (words('spanish')) got.push(count(words('spanish'), 'Spanish word'));
+    if (words('chinese')) got.push(count(words('chinese'), 'Chinese word'));
+    say('nowLanguage', got.length ? got.join(' and ') + ' practiced' : '');
+  }
+  draw();
+  addEventListener('storage', draw);
+  addEventListener('pageshow', e => { if (e.persisted) draw(); });
+})();
+</script>
+</body>
+</html>
